@@ -1,0 +1,50 @@
+### List users with pagination
+GET https://localhost:7186/api/users?pageNumber=1&pageSize=25
+Accept: application/json
+
+### Search users with pagination
+GET https://localhost:7186/api/users?search=hr&pageNumber=1&pageSize=10
+Accept: application/json
+
+### Get user by ID (non-existent -> 404)
+GET https://localhost:7186/api/users/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+Accept: application/json
+
+### Create user - invalid (whitespace-only firstName -> 400)
+POST https://localhost:7186/api/users
+Content-Type: application/json
+
+{
+  "firstName": "   ",
+  "lastName": "Lee",
+  "email": "jordan.lee@techhive.local",
+  "department": "IT",
+  "isActive": true
+}
+
+### Create user - valid
+POST https://localhost:7186/api/users
+Content-Type: application/json
+
+{
+  "firstName": "Jordan",
+  "lastName": "Lee",
+  "email": "jordan.lee@techhive.local",
+  "department": "IT",
+  "isActive": true
+}
+
+### Update user - email conflict -> 400
+PUT https://localhost:7186/api/users/{{existingUserId}}
+Content-Type: application/json
+
+{
+  "firstName": "Jordan",
+  "lastName": "Lee",
+  "email": "ava.nguyen@techhive.local",
+  "department": "IT",
+  "isActive": true
+}
+
+### Delete user - non-existent -> 404
+DELETE https://localhost:7186/api/users/ffffffff-1111-2222-3333-444444444444
